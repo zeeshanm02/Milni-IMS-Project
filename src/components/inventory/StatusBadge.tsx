@@ -1,5 +1,5 @@
 import type { ItemStatus } from "../../types";
-import { statusColors } from "../../theme/Tokens";
+import { statusColors } from "../../theme/tokens";
 
 export function StatusBadge({ status }: { status: ItemStatus }) {
   const { bg, text } = statusColors[status];
