@@ -1,5 +1,3 @@
-// types.ts
-
 export type Category =
   | "Lehenga"
   | "Sari"
@@ -19,19 +17,55 @@ export type ItemStatus =
   | "Alterations"
   | "Retired";
 
+export interface RentalRecord {
+  rentalNumber: string;
+  customerName: string;
+  customerId: string;
+  pickupDate: string;
+  returnDate: string;
+  price: number;
+  deposit: number;
+  lateFee?: number;
+  damageCharge?: number;
+  employee: string;
+  status: "Returned On Time" | "Returned Late" | "Upcoming" | "Active";
+}
+
+export interface CleaningRecord {
+  date: string;
+  type: string;
+  assignedTo: string;
+  cost: number;
+  inspectionPassed: boolean;
+  notes?: string;
+}
+
 export interface InventoryItem {
-  id: string;               // e.g. "AYK-000001"
-  sku: string;               // same as id, kept separate in case SKU ever diverges
-  name: string;               // "Aashu Lehenga (Rose Gold)"
+  id: string;
+  sku: string;
+  name: string;
   category: Category;
   gender: Gender;
-  size: string;               // messy on purpose: "M", "S (Petite)", "42", "XS-M"
+  size: string;
   color: string;
-  price: number;               // rental price, USD
+  price: number;
   status: ItemStatus;
-  condition: 1 | 2 | 3 | 4 | 5; // condition score
-  rackLocation: string;         // "Rack B-4"
-  createdAt: string;             // ISO date
-  updatedAt: string;             // ISO date
+  condition: 1 | 2 | 3 | 4 | 5;
+  rackLocation: string;
+  createdAt: string;
+  updatedAt: string;
+  notes?: string;
+  rentalHistory: RentalRecord[];
+  cleaningHistory: CleaningRecord[];
+}
+
+export interface Customer {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  measurements: string;
+  preferredSizes: string[];
+  preferredColors: string[];
   notes?: string;
 }

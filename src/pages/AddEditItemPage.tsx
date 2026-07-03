@@ -4,24 +4,9 @@ import { AppShell } from "../components/layout/AppShell";
 import { useInventoryStore } from "../store/useInventoryStore";
 import type { InventoryItem, Category, Gender, ItemStatus } from "../types";
 
-const categories: Category[] = [
-  "Lehenga",
-  "Sari",
-  "Kurta",
-  "Sherwani",
-  "Semi Formal",
-  "Jewelry",
-  "Jodhpuri",
-];
+const categories: Category[] = ["Lehenga", "Sari", "Kurta", "Sherwani", "Semi Formal", "Jewelry", "Jodhpuri"];
 const genders: Gender[] = ["Women", "Men", "Unisex"];
-const statuses: ItemStatus[] = [
-  "Available",
-  "Reserved",
-  "Rented",
-  "Cleaning",
-  "Alterations",
-  "Retired",
-];
+const statuses: ItemStatus[] = ["Available", "Reserved", "Rented", "Cleaning", "Alterations", "Retired"];
 
 function nextId(items: InventoryItem[]): string {
   const max = items.reduce((m, it) => {
@@ -67,13 +52,10 @@ export function AddEditItemPage() {
           rackLocation: existing.rackLocation,
           notes: existing.notes ?? "",
         }
-      : emptyForm,
+      : emptyForm
   );
 
-  function update<K extends keyof typeof form>(
-    key: K,
-    value: (typeof form)[K],
-  ) {
+  function update<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((f) => ({ ...f, [key]: value }));
   }
 
@@ -98,6 +80,8 @@ export function AddEditItemPage() {
       createdAt: existing ? existing.createdAt : now,
       updatedAt: now,
       notes: form.notes.trim() || undefined,
+      rentalHistory: existing ? existing.rentalHistory : [],
+      cleaningHistory: existing ? existing.cleaningHistory : [],
     };
 
     upsertItem(item);
@@ -133,9 +117,7 @@ export function AddEditItemPage() {
               className="h-12 rounded-xl border border-black/10 bg-white px-3 text-base w-full"
             >
               {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
+                <option key={c} value={c}>{c}</option>
               ))}
             </select>
           </FormField>
@@ -147,9 +129,7 @@ export function AddEditItemPage() {
               className="h-12 rounded-xl border border-black/10 bg-white px-3 text-base w-full"
             >
               {genders.map((g) => (
-                <option key={g} value={g}>
-                  {g}
-                </option>
+                <option key={g} value={g}>{g}</option>
               ))}
             </select>
           </FormField>
@@ -221,9 +201,7 @@ export function AddEditItemPage() {
             className="h-12 rounded-xl border border-black/10 bg-white px-3 text-base w-full"
           >
             {statuses.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
+              <option key={s} value={s}>{s}</option>
             ))}
           </select>
         </FormField>
@@ -249,13 +227,7 @@ export function AddEditItemPage() {
   );
 }
 
-function FormField({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function FormField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-medium text-[#1C1420]">{label}</span>

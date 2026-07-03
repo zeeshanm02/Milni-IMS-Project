@@ -2,3 +2,37 @@
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.4in;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .print-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.15in;
+    max-width: none;
+  }
+
+  .label-card {
+    break-inside: avoid;
+    border: 1px solid #000 !important;
+  }
+}
